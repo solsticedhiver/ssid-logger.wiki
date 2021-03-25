@@ -14,6 +14,8 @@ I personnaly use:
 
 I also use **archlinux-arm**, but it will work fine on raspbian (aka raspberry pi OS), with some tweaking. I might post a new tutorial geared toward rapsbian.
 
+**Note: As of 2021-03-25, I have some issue with this setup and any 5.x kernel. So I have switched back to the last kernel of the 4.y series (4.19.97), by using a package repo like http://tardis.tiny-vps.com/**
+
 ## ssid-logger
 We need to install the dependancy for ssid-logger, i.e. gpsd (libgps), libpcap, libpthread, libnl and libnl-genl, libgps, libsqlite3
 
