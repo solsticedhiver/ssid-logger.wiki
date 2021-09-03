@@ -6,15 +6,13 @@ So you need a device running linux (here we are going to use a raspberry pi 0, r
 
 I personnaly use:
   - a Tp-Link TL-WN722N
-  - a ublox-7 mouse gps
+  - aBN-808 (ublox 8 based) mouse gps
   - a small USB hub
   - a "small" 5000mAh power bank
   - a 90° angle USB cable
   - a 90° angle micro USB to USB adapter
 
 I also use **archlinux-arm**, but it will work fine on raspbian (aka raspberry pi OS), with some tweaking. I might post a new tutorial geared toward rapsbian.
-
-**Note: As of 2021-03-25, I have some issue with this setup and any 5.x kernel. So I have switched back to the last kernel of the 4.y series (4.19.97), by using a package repo like http://tardis.tiny-vps.com/**
 
 ## ssid-logger
 We need to install the dependancy for ssid-logger, i.e. gpsd (libgps), libpcap, libpthread, libnl and libnl-genl, libgps, libsqlite3
@@ -30,7 +28,7 @@ Then clone ssid-logger repo, and compile it:
     meson build -Dblink_rpi0_led=1
     ninja -C build
 
-## The blinking LED
+## The blinking LED (optional)
 ssid-logger will blink the rpi0 led to signal a GPS fix or not. This is a simple way to know it is working fine.
 
 We need to tweak the config files to avoid the led to blink at every I/O on the SD card.
