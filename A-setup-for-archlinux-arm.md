@@ -6,7 +6,7 @@ So you need a device running linux (here we are going to use a raspberry pi 0, r
 
 I personnaly use:
   - a Tp-Link TL-WN722N
-  - aBN-808 (ublox 8 based) mouse gps
+  - a BN-808 (ublox 8 based) mouse gps
   - a small USB hub
   - a "small" 5000mAh power bank
   - a 90° angle USB cable
@@ -58,7 +58,9 @@ You can add these lines at the end of `/etc/chrony.conf`
 
 Then
 
-    sudo systemctl enable chrony
+    sudo systemctl enable chronyd
+
+And don't forget to use `-n` option when running **gpsd**. On *archlinux*, you need to change the file `/etc/default/gpsd`, the `GPSD_OPTIONS` line must include `-n`.
 
 ## A glue shell script
 
@@ -74,4 +76,4 @@ The script does this:
 The script is a bit uggly I think. I need to post this script somewhere
 
 ### A-GPS (i.e. Assisted GPS)
-It also tries to do A-GPS for the ublox-7 device I got. Because it is otherwiese sometimes quite slow to get a 3D fix. I am using for this a fork I made. It is available at https://github.com/solsticedhiver/ublox-agps
+It also tries to do A-GPS for the ublox-8 device I got. Because it is otherwiese sometimes quite slow to get a 3D fix. I am using for this a fork I made. It is available at https://github.com/solsticedhiver/ublox-agps
