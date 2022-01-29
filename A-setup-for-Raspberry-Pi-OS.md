@@ -54,7 +54,7 @@ So instead, I used *chrony*.
 
     sudo apt install chrony
     
-You can add these lines at the end of `/etc/chrony.conf`
+You can add these lines at the end of `/etc/chrony/chrony.conf`
 
     # use gpsd socket to syncrhonise clock too
     refclock SHM 0 refid GPS precision 1e-1 offset 0.9999 delay 0.2
