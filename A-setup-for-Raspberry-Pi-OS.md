@@ -58,7 +58,7 @@ You can add these lines at the end of `/etc/chrony/chrony.conf`
 
     # use gpsd socket to syncrhonise clock too
     refclock SHM 0 refid GPS precision 1e-1 offset 0.9999 delay 0.2
-    refclock SOCK /var/run/chrony.ttyACM0.sock delay 0.0 refid SOCK
+    refclock SOCK /var/run/chrony/chronyd.sock delay 0.0 refid SOCK
 
 You need to check that ttyACM0 is really your GPS device, otherwise you need to change it.
 
