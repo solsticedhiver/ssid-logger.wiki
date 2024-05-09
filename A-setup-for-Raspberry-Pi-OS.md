@@ -26,16 +26,19 @@ Then clone ssid-logger repo, and compile it:
 
     git clone https://github.com/solsticedhiver/ssid-logger.git
     cd ssid-logger
-    meson setup build -Dblink_rpi0_led=1
-    meson compile -C  -C build
+    meson setup build
+    meson compile -C build
 
 ## The blinking LED (optional)
-*ssid-logger* will blink the rpi0 led to signal a GPS fix or not. This is a simple way to know it is working fine.
-First, when *ssid-logger* is initialized, it will blink the led every 5 seconds, then once a GPS 3D fix is available via gpsd, it will blink the led every second.
+*ssid-logger* can blink the rpi0 led to signal a GPS fix or not. This is a simple way to know it is working fine.
 
-Timing is configurable in `config.h.in` (look for LONG_PAUSE and SHORT_PAUSE)
+When *ssid-logger* is running, it will blink the rpi0 led:
+  - if the GPS has a fix, then blink once every 3.5 seconds
+  - if the GPS does not have a fix, then *ssid-logger* will blink the morse prosign WAIT which is dot-dash-dot-dot-dot and wait around 5 seconds
 
-We need to tweak the configuration of the rpi to avoid the led to blink at every I/O on the SD card.
+Timing is configurable in `config.h.in` (look for DOT_LENGTH which is the dot duration in morse code)
+
+For this to work, we need to tweak the configuration of the rpi to avoid the led to blink at every I/O on the SD card.
 
 Let's add the following to `/boot/config.txt`
 
@@ -43,10 +46,20 @@ Let's add the following to `/boot/config.txt`
     dtparam=act_led_trigger=panic
     dtparam=act_led_activelow=on
 
+Then, recompile *ssid-logger* with the *blink_rpi0_led* feature enabled:
+
+    meson setup build -Dblink_rpi0_led=1
+    meson compile -C build
+    
 ## The GPS
 You need to configure *gpsd* to use your GPS device. Most of the time, there is not much to do.
 
-What we need to do, is to use the timestamp retrieved by the GPS device to update the system clock, as the rpi0 (as other rpis), does not have a RTC clock (unless you add one with a HAT device).
+*ssid-logger* will ALWAYS use the GPS time, which is accurate, and does not depend on the system time.
+
+### Setting system time from GPS (optionnal)
+One can use the GPS device, to update the system time of the rpi0.
+
+The rpi0 (as other rpis), does not have a RTC clock (unless you add one with a HAT device).
 
 There is a tutorial https://wiki.archlinux.org/index.php/Network_Time_Protocol_daemon#Using_ntpd_with_GPS to setup ntpd with gpsd. But I was not able to make it work and ntpd refused to synchronise the system clock, during my trials.
 
