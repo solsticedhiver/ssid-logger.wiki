@@ -26,8 +26,8 @@ Then clone ssid-logger repo, and compile it:
 
     git clone https://github.com/solsticedhiver/ssid-logger.git
     cd ssid-logger
-    meson build -Dblink_rpi0_led=1
-    ninja -C build
+    meson setup build -Dblink_rpi0_led=1
+    meson compile -C  -C build
 
 ## The blinking LED (optional)
 *ssid-logger* will blink the rpi0 led to signal a GPS fix or not. This is a simple way to know it is working fine.
